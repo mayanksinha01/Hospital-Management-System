@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Netaji Hospital</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<script>
+  tailwind.config = { theme: { extend: { colors: { primary: { 600:'#0e8fe6', 700:'#0a71b4' }}}}};
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head><body class="bg-slate-50 text-slate-800">
+
+<header class="bg-white/90 backdrop-blur border-b">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold text-primary-700">Netaji Hospital</a>
+    <nav class="flex items-center gap-4 text-sm">
+  <a class="navlink" href="/">Home</a>
+  <a class="navlink" href="/appointment.html">Appointments</a>
+  <a class="navlink" href="/dashboard.html">Dashboard</a>
+  <a class="navlink" href="/about.html">About</a>
+  <a class="navlink" href="/contact.html">Contact</a>
+
+  <!-- Login and Sign Up buttons -->
+  <a id="loginLink" class="btn btn-primary" href="/login.html">Login</a>
+  <a id="signupLink" class="btn btn-outline border border-primary-700 text-primary-700 px-3 py-1 rounded hover:bg-primary-700 hover:text-white" href="/signup.html">
+    Sign Up
+  </a>
+</nav>
+
+  </div>
+</header>
+
+<section class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-8 items-center">
+  <div>
+    <h1 class="text-4xl md:text-5xl font-bold leading-tight">Compassionate care at <span class="text-primary-700">Netaji Hospital</span></h1>
+    <p class="mt-4 text-slate-600">Book appointments, track history, and get yourself treated from tier-1 hospital.</p>
+    <div class="mt-6 flex gap-3">
+      <a href="/appointment.html" class="btn btn-primary">Book Appointment</a>
+      <a href="/about.html" class="btn btn-ghost">Learn More</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3 class="text-lg font-semibold">Hospital at a glance</h3>
+    <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+      <div class="p-4 bg-slate-100 rounded-xl"><div id="statPatients" class="text-2xl font-bold">--</div><div class="text-xs text-slate-500">Patients</div></div>
+      <div class="p-4 bg-slate-100 rounded-xl"><div id="statDoctors" class="text-2xl font-bold">--</div><div class="text-xs text-slate-500">Doctors</div></div>
+      <div class="p-4 bg-slate-100 rounded-xl"><div id="statAppointments" class="text-2xl font-bold">--</div><div class="text-xs text-slate-500">Appointments</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="mt-16 border-t">
+  <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-slate-500">
+    © 2025 Netaji Hospital — All rights reserved.
+  </div>
+</footer>
+<script src="/js/main.js"></script>
+
+</body></html>

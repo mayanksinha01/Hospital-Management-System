@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Netaji Hospital</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<script>
+  tailwind.config = { theme: { extend: { colors: { primary: { 600:'#0e8fe6', 700:'#0a71b4' }}}}};
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head><body class="bg-gradient-to-b from-slate-50 to-slate-100">
+
+<header class="bg-white/90 backdrop-blur border-b">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold text-primary-700">Netaji Hospital</a>
+    <nav class="flex items-center gap-4 text-sm">
+      <a class="navlink" href="/">Home</a>
+      <a class="navlink" href="/appointment.html">Appointments</a>
+      <a class="navlink" href="/dashboard.html">Dashboard</a>
+      <a class="navlink" href="/about.html">About</a>
+      <a class="navlink" href="/contact.html">Contact</a>
+      <a id="loginLink" class="btn btn-primary" href="/login.html">Login</a>
+    </nav>
+  </div>
+</header>
+
+<section class="max-w-md mx-auto px-4 py-16">
+  <div class="card">
+    <h1 class="text-2xl font-bold">Login</h1>
+    <p class="text-sm text-slate-600">Use a demo account or your own credentials.</p>
+    <form id="loginForm" class="mt-6 space-y-3">
+      <input class="input" type="email" id="email" placeholder="Email" required value="admin@netaji.com" />
+      <input class="input" type="password" id="password" placeholder="Password" required value="admin123" />
+      <button class="btn btn-primary w-full" type="submit">Sign in</button>
+    </form>
+    <div class="mt-3 text-xs text-slate-500">
+      Enter your credentials to login
+    </div>
+  </div>
+</section>
+
+<footer class="mt-16 border-t">
+  <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-slate-500">
+    © 2025 Netaji Hospital — All rights reserved.
+  </div>
+</footer>
+<script src="/js/main.js"></script>
+<script src="/js/login.js"></script>
+
+
+</body></html>

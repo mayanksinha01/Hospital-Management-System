@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netaji Hospital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              600:'#0e8fe6',
+              700:'#0a71b4'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-slate-50">
+
+  <!-- Navbar -->
+  <header class="bg-white/90 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-primary-700">Netaji Hospital</a>
+      <nav class="flex items-center gap-4 text-sm">
+        <a class="navlink" href="/">Home</a>
+        <a class="navlink" href="/appointment.html">Appointments</a>
+        <a class="navlink" href="/dashboard.html">Dashboard</a>
+        <a class="navlink" href="/about.html">About</a>
+        <a class="navlink" href="/contact.html">Contact</a>
+
+        <!-- Login and Logout Buttons -->
+        <a id="loginLink" class="btn btn-primary" href="/login.html">Login</a>
+        <button id="logoutBtn" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 ml-2">
+          Logout
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dashboard Section -->
+  <section class="max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-2xl font-bold">Dashboard</h1>
+    <p class="text-slate-600" id="helloUser">Welcome!</p>
+
+    <!-- ======================= -->
+    <!-- ADMIN DASHBOARD SECTION -->
+    <!-- ======================= -->
+    <section id="adminDashboard" style="display:none;" class="mt-6">
+      <h2 class="text-xl font-semibold mb-3 text-primary-700">Admin Dashboard</h2>
+      <p>Manage all doctors, patients, employees, and appointments here.</p>
+      <div class="grid md:grid-cols-3 gap-4 mt-4">
+        <button class="btn btn-primary">Manage Doctors</button>
+        <button class="btn btn-primary">Manage Patients</button>
+        <button class="btn btn-primary">Manage Appointments</button>
+      </div>
+    </section>
+
+    <!-- ======================= -->
+    <!-- DOCTOR DASHBOARD SECTION -->
+    <!-- ======================= -->
+    <section id="doctorDashboard" style="display:none;" class="mt-6">
+      <h2 class="text-xl font-semibold mb-3 text-primary-700">Doctor Dashboard</h2>
+      <p>View your appointments and daily schedule.</p>
+      <div id="doctorAppointments" class="card mt-4 p-4 bg-white shadow rounded">
+        <p class="text-gray-600">Your upcoming appointments will appear here.</p>
+      </div>
+    </section>
+
+    <!-- ======================= -->
+    <!-- PATIENT DASHBOARD SECTION -->
+    <!-- ======================= -->
+    <section id="patientDashboard" style="display:none;" class="mt-6">
+      <h2 class="text-xl font-semibold mb-3 text-primary-700">Patient Dashboard</h2>
+      <p>View your past medical history and booked appointments.</p>
+      <div id="patientAppointments" class="card mt-4 p-4 bg-white shadow rounded">
+        <p class="text-gray-600">Your appointment history will appear here.</p>
+      </div>
+    </section>
+
+    <!-- ======================= -->
+    <!-- EMPLOYEE DASHBOARD SECTION -->
+    <!-- ======================= -->
+    <section id="employeeDashboard" style="display:none;" class="mt-6">
+      <h2 class="text-xl font-semibold mb-3 text-primary-700">Employee Dashboard</h2>
+      <p>Assist doctors and manage hospital operations.</p>
+      <div id="employeeTasks" class="card mt-4 p-4 bg-white shadow rounded">
+        <p class="text-gray-600">Your daily tasks and schedules will appear here.</p>
+      </div>
+    </section>
+    <!-- Admin Section -->
+<section id="adminDashboard" style="display:none;">
+  <h2>Admin Dashboard</h2>
+  <p>Manage all doctors, patients, and appointments.</p>
+  <button onclick="window.location.href='/manageDoctors.html'">Manage Doctors</button>
+  <button onclick="window.location.href='/managePatients.html'">Manage Patients</button>
+  <button onclick="window.location.href='/manageAppointments.html'">Manage Appointments</button>
+</section>
+
+<!-- Doctor Section -->
+<section id="doctorDashboard" style="display:none;">
+  <h2>Doctor Dashboard</h2>
+  <p>Here you can view your schedule and appointments.</p>
+  <div id="doctorAppointments"></div>
+</section>
+
+<!-- Patient Section -->
+<section id="patientDashboard" style="display:none;">
+  <h2>Patient Dashboard</h2>
+  <p>View your past and upcoming appointments.</p>
+  <div id="patientAppointments"></div>
+</section>
+
+<!-- Employee Section -->
+<section id="employeeDashboard" style="display:none;">
+  <h2>Employee Dashboard</h2>
+  <p>Assist doctors and manage hospital resources.</p>
+</section>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-slate-500">
+      © 2025 Netaji Hospital — All rights reserved.
+    </div>
+  </footer>
+
+  <!-- JS Files -->
+  <script src="/js/main.js"></script>
+
+  <!-- Logout + Role-Based Logic -->
+  <script>
+    // Hide login button on dashboard
+    const loginBtn = document.getElementById("loginLink");
+    if (loginBtn) loginBtn.style.display = "none";
+
+    // Logout button functionality
+    document.getElementById("logoutBtn")?.addEventListener("click", () => {
+      localStorage.clear();
+      sessionStorage.clear();
+      alert("You have been logged out!");
+      window.location.href = "/login.html";
+    });
+
+    // Role-Based Dashboard Display
+    const role = localStorage.getItem("userRole");
+    const name = localStorage.getItem("userName");
+
+    if (name && role)
+      document.getElementById("helloUser").textContent = `Welcome, ${name} (${role})`;
+
+    // Hide or show sections based on role
+    if (role === "admin") {
+      document.getElementById("doctorDashboard").style.display = "none";
+      document.getElementById("patientDashboard").style.display = "none";
+      document.getElementById("employeeDashboard").style.display = "none";
+      document.getElementById("adminDashboard").style.display = "block";
+    } 
+    else if (role === "doctor") {
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("patientDashboard").style.display = "none";
+      document.getElementById("employeeDashboard").style.display = "none";
+      document.getElementById("doctorDashboard").style.display = "block";
+    }
+    else if (role === "patient") {
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("doctorDashboard").style.display = "none";
+      document.getElementById("employeeDashboard").style.display = "none";
+      document.getElementById("patientDashboard").style.display = "block";
+    }
+    else if (role === "employee") {
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("doctorDashboard").style.display = "none";
+      document.getElementById("patientDashboard").style.display = "none";
+      document.getElementById("employeeDashboard").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

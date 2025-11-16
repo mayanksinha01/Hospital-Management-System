@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Netaji Hospital</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<script>
+  tailwind.config = { theme: { extend: { colors: { primary: { 600:'#0e8fe6', 700:'#0a71b4' }}}}};
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head><body class="bg-slate-50">
+
+<header class="bg-white/90 backdrop-blur border-b">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold text-primary-700">Netaji Hospital</a>
+    <nav class="flex items-center gap-4 text-sm">
+      <a class="navlink" href="/">Home</a>
+      <a class="navlink" href="/appointment.html">Appointments</a>
+      <a class="navlink" href="/dashboard.html">Dashboard</a>
+      <a class="navlink" href="/about.html">About</a>
+      <a class="navlink" href="/contact.html">Contact</a>
+      <a id="loginLink" class="btn btn-primary" href="/login.html">Login</a>
+    </nav>
+  </div>
+</header>
+
+<section class="max-w-3xl mx-auto px-4 py-12">
+  <h1 class="text-2xl font-bold mb-4">Book Appointment</h1>
+  <form id="bookForm" class="card grid md:grid-cols-4 gap-3">
+    <select id="doctorSelect" class="input md:col-span-2" required></select>
+    <input id="dateInput" class="input md:col-span-2" type="datetime-local" required />
+    <input id="reasonInput" class="input md:col-span-3" placeholder="Reason (optional)" />
+    <button class="btn btn-primary md:col-span-1">Book</button>
+  </form>
+  <div class="card mt-6">
+    <h2 class="text-lg font-semibold mb-2">Your Appointments</h2>
+    <ul id="myAppts" class="space-y-2"></ul>
+  </div>
+</section>
+
+<footer class="mt-16 border-t">
+  <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-slate-500">
+    © 2025 Netaji Hospital — All rights reserved.
+  </div>
+</footer>
+<script src="/js/main.js"></script>
+
+</body></html>
